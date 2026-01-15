@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 import puppeteer from 'puppeteer';
 
 type DeviceType = 'mobile' | 'tablet' | 'desktop' | 'tv';
-type FileType = 'png' | 'jpeg' | 'webp' | 'pdf';
+type FileType = 'png' | 'jpeg' | 'webp';
 
 interface RequestBody {
   url: string;

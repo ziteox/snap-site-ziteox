@@ -9,7 +9,7 @@ type DeviceType = 'mobile' | 'tablet' | 'desktop' | 'tv';
 export default function Home() {
   const [url, setUrl] = useState('');
   const [device, setDevice] = useState<DeviceType>('desktop');
-  const [fileType, setFileType] = useState<'png' | 'jpeg' | 'webp' | 'pdf'>('png');
+  const [fileType, setFileType] = useState<'png' | 'jpeg' | 'webp'>('png');
   const [fullPage, setFullPage] = useState(false);
   const [loading, setLoading] = useState(false);
   const [screenshotUrl, setScreenshotUrl] = useState<string | null>(null);
