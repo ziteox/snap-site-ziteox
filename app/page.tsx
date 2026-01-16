@@ -3,6 +3,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import SmartLoading from './components/SmartLoading';
 
 type DeviceType = 'mobile' | 'tablet' | 'desktop' | 'tv';
 
@@ -175,10 +176,7 @@ export default function Home() {
                   }`}
               >
                 {loading ? (
-                  <span className="flex items-center justify-center gap-3">
-                    <span className="h-5 w-5 border-2 border-white/20 border-t-white rounded-full animate-spin" />
-                    Capturing...
-                  </span>
+                  <SmartLoading device={device} fullPage={fullPage} />
                 ) : (
                   'Capture Screenshot'
                 )}
