@@ -10,34 +10,55 @@ interface SmartLoadingProps {
 }
 
 export default function SmartLoading({ device, fullPage }: SmartLoadingProps) {
+
     const [messageIndex, setMessageIndex] = useState(0);
 
     const messages = [
-        "Initiating capture bot...",
-        "Connecting to remote browser...",
-        `Configuring ${device} view...`,
-        fullPage ? "Scrolling to capture entire page..." : "Focusing on visible viewport...",
-        "Waiting for network idle...",
-        " rendering pixels...",
-        "Processing image...",
-        "Finalizing capture..."
+        { text: "Initiating capture bot...", duration: 800 },
+        { text: "Connecting to remote browser...", duration: 1500 },
+        { text: `Configuring ${device} view...`, duration: 1200 },
+        { text: "Analyzing page structure...", duration: 1000 },
+        { text: fullPage ? "Scrolling to capture full content..." : "Framing visible area...", duration: 2500 },
+        { text: "Waiting for network idle...", duration: 2000 },
+        { text: "Rendering high-res pixels...", duration: 1500 },
+        { text: "Processing image...", duration: 1500 },
+        { text: "Almost ready...", duration: null } // null duration means stay on this message
     ];
 
     useEffect(() => {
-        const interval = setInterval(() => {
-            setMessageIndex((prev) => (prev + 1) % messages.length);
-        }, 2000); // Change message every 2 seconds
+        let timeoutId: NodeJS.Timeout;
 
-        return () => clearInterval(interval);
-    }, [messages.length]);
+        const runSequence = (index: number) => {
+            if (index >= messages.length) return;
 
-    const currentMessage = messages[Math.min(messageIndex, messages.length - 1)];
+            const currentDuration = messages[index].duration;
+
+            // If duration is null, we stop here (this is the final persistent state)
+            if (currentDuration === null) return;
+
+            timeoutId = setTimeout(() => {
+                setMessageIndex((prev) => {
+                    const next = prev + 1;
+                    return next < messages.length ? next : prev;
+                });
+                runSequence(index + 1);
+            }, currentDuration);
+        };
+
+        runSequence(0);
+
+        return () => clearTimeout(timeoutId);
+    }, [fullPage, device]); // Removed messages dependency to avoid re-triggering on object recreation
+
+    const currentMessage = messages[messageIndex];
+
+
 
     return (
         <span className="flex items-center justify-center gap-3 min-w-[300px]">
             <span className="h-5 w-5 border-2 border-white/20 border-t-white rounded-full animate-spin shrink-0" />
-            <span className="animate-in fade-in slide-in-from-bottom-2 duration-300 key={currentMessage}">
-                {currentMessage}
+            <span key={currentMessage.text} className="animate-in fade-in slide-in-from-bottom-2 duration-300">
+                {currentMessage.text}
             </span>
         </span>
     );
