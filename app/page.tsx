@@ -149,7 +149,7 @@ export default function Home() {
               <div className="w-full md:w-auto space-y-3 shrink-0">
                 <span className="text-xs font-semibold uppercase tracking-widest text-neutral-500 ml-1">Format</span>
                 <div className="grid grid-cols-4 md:flex md:w-auto gap-1 bg-neutral-950 p-2 rounded-2xl border border-neutral-800">
-                  {(['png', 'jpeg', 'webp', 'pdf'] as const).map((ft) => (
+                  {(['png', 'jpeg', 'webp'] as const).map((ft) => (
                     <button
                       key={ft}
                       type="button"

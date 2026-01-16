@@ -81,66 +81,15 @@ export async function POST(req: Request) {
       // Wait a bit for animations/media to settle after scroll
       await new Promise(r => setTimeout(r, 2000));
 
-      let buffer: Buffer | Uint8Array;
-      let contentType = 'image/png';
+      const buffer = await page.screenshot({
+        fullPage: fullPage,
+        type: fileType,
+        encoding: 'binary',
+      });
 
-      if (fileType === 'pdf') {
-        // Ensure we capture how it looks on screen, not print styles
-        await page.emulateMediaType('screen');
+      const contentType = `image/${fileType}`;
 
-        // Inject CSS to force single page and remove margins
-        await page.addStyleTag({
-          content: `
-            @page { size: auto; margin: 0mm; }
-            body { margin: 0; padding: 0; }
-          `
-        });
-
-        let pdfOptions: any = {
-          printBackground: true,
-          margin: { top: 0, right: 0, bottom: 0, left: 0 },
-        };
-
-        if (fullPage) {
-          // Get the full height of the content
-          const { contentWidth, contentHeight } = await page.evaluate(() => {
-            const body = document.body;
-            const html = document.documentElement;
-
-            const height = Math.max(
-              body.scrollHeight, body.offsetHeight,
-              html.clientHeight, html.scrollHeight, html.offsetHeight
-            );
-
-            const width = Math.max(
-              body.scrollWidth, body.offsetWidth,
-              html.clientWidth, html.scrollWidth, html.offsetWidth
-            );
-
-            return { contentWidth: width, contentHeight: height };
-          });
-
-          // Add a tiny buffer to prevent rounding errors causing a second page
-          pdfOptions.width = `${Math.ceil(contentWidth)}px`;
-          pdfOptions.height = `${Math.ceil(contentHeight) + 2}px`;
-        } else {
-          // Match the requested viewport exactly
-          pdfOptions.width = `${viewport.width}px`;
-          pdfOptions.height = `${viewport.height}px`;
-        }
-
-        buffer = await page.pdf(pdfOptions);
-        contentType = 'application/pdf';
-      } else {
-        buffer = await page.screenshot({
-          fullPage: fullPage,
-          type: fileType as 'png' | 'jpeg' | 'webp',
-          encoding: 'binary',
-        });
-        contentType = `image/${fileType}`;
-      }
-
-      // Return image/pdf
+      // Return image
       // @ts-ignore
       const urlObj = new URL(url);
       const hostname = urlObj.hostname.replace(/[^a-z0-9]/gi, '-');

@@ -6,13 +6,12 @@
 
 ## Features
 
-- **📸 Multi-Format Capture**: Download screenshots in **PNG**, **JPG**, **WEBP**, or **PDF**.
+- **📸 Multi-Format Capture**: Download screenshots in **PNG**, **JPG**, or **WEBP**.
 - **📱 Device Emulation**: accurate viewports for:
   - Mobile (iPhone X)
   - Tablet (iPad Mini)
   - Desktop (1920x1080)
   - TV (4K)
-- **📄 Smart PDF Generation**: Creates a single, continuous PDF file that fits the entire webpage height without awkward page breaks.
 - **🖱️ Smart Scroll**: Automatically scrolls the page before capturing to ensure lazy-loaded images and animations are visible.
 - **🌗 Premium UI**: Modern, dark-themed interface with glassmorphism effects.
 - **⚡ Fast & Secure**: Server-side processing using headless Chromium.
